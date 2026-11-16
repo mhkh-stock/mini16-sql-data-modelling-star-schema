@@ -1,0 +1,17 @@
+check_name,table_checked,violations,status
+fact: orphan product_key,fact_sales,0,PASS
+fact: orphan customer_key,fact_sales,0,PASS
+fact: orphan date_key,fact_sales,0,PASS
+fact: orphan store_key,fact_sales,0,PASS
+fact: null key in any of the four FK columns,fact_sales,0,PASS
+fact: negative quantity or amount,fact_sales,0,PASS
+fact: line_amount != quantity * unit_price,fact_sales,0,PASS
+fact: unit_price != SCD2 as-of price,fact_sales,0,PASS
+returns: orphan sale_key,fact_returns,0,PASS
+returns: return_amount exceeds original line_amount,fact_returns,0,PASS
+staging: orphan product_code,stg_sales_raw,1,PASS (violation caught)
+staging: null customer_code,stg_sales_raw,1,PASS (violation caught)
+staging: negative quantity or amount,stg_sales_raw,1,PASS (violation caught)
+staging: line_amount != quantity * unit_price,stg_sales_raw,0,PASS
+staging: duplicate receipt_no,stg_sales_raw,0,PASS
+history: overlapping price versions per product,dim_product_history,0,PASS

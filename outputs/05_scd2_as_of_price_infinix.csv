@@ -1,0 +1,4 @@
+pricing_basis,valid_from,valid_to,lines,qty_sold,revenue_pkr
+SCD2 v1 (as-of),2026-01-01,2026-03-31,6,6,312000
+SCD2 v2 (as-of),2026-04-01,9999-12-31,10,12,582000
+Current price for all lines (WRONG),,,16,18,873000

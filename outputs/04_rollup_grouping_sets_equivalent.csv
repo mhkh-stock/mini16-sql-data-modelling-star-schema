@@ -1,0 +1,25 @@
+store_name,category,revenue_pkr,level,sort_key
+Noor Electronics — F-7,Laptops,1240000,store x category,0
+Noor Electronics — F-7,Mobiles,974000,store x category,0
+Noor Electronics — F-7,Appliances,796000,store x category,0
+Noor Electronics — F-7,Audio,287500,store x category,0
+Noor Electronics — F-7,Accessories,87100,store x category,0
+Noor Electronics — Gulberg,Mobiles,668500,store x category,0
+Noor Electronics — Gulberg,Appliances,338000,store x category,0
+Noor Electronics — Gulberg,Laptops,263000,store x category,0
+Noor Electronics — Gulberg,Audio,207000,store x category,0
+Noor Electronics — Gulberg,Accessories,65400,store x category,0
+Noor Electronics — Saddar,Laptops,593000,store x category,0
+Noor Electronics — Saddar,Mobiles,510500,store x category,0
+Noor Electronics — Saddar,Appliances,240000,store x category,0
+Noor Electronics — Saddar,Audio,142500,store x category,0
+Noor Electronics — Saddar,Accessories,87500,store x category,0
+Noor Electronics — F-7,ALL CATEGORIES,3384600,store total,1
+Noor Electronics — Gulberg,ALL CATEGORIES,1541900,store total,1
+Noor Electronics — Saddar,ALL CATEGORIES,1573500,store total,1
+ALL STORES,Mobiles,2153000,category total,2
+ALL STORES,Laptops,2096000,category total,2
+ALL STORES,Appliances,1374000,category total,2
+ALL STORES,Audio,637000,category total,2
+ALL STORES,Accessories,240000,category total,2
+ALL STORES,ALL CATEGORIES,6500000,grand total,3

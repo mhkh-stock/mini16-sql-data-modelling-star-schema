@@ -1,0 +1,16 @@
+product_code,product,versions,lines_via_surrogate_key,rows_if_joined_on_natural_code,phantom_rows
+PRD-02,Infinix Note 40,2,16,32,16
+PRD-01,Samsung Galaxy A55,1,9,9,0
+PRD-03,Xiaomi Redmi 13,1,11,11,0
+PRD-04,HP 15 Laptop,1,6,6,0
+PRD-05,Lenovo IdeaPad Slim 3,1,2,2,0
+PRD-06,Dell Inspiron 15,1,6,6,0
+PRD-07,Wireless Earbuds Pro,1,4,4,0
+PRD-08,Bluetooth Speaker,1,8,8,0
+PRD-09,Soundbar 2.1,1,9,9,0
+PRD-10,Mechanical Keyboard,1,10,10,0
+PRD-11,Wireless Mouse,1,10,10,0
+PRD-12,USB-C Hub 7-in-1,1,8,8,0
+PRD-13,"43"" Smart TV",1,12,12,0
+PRD-14,Air Fryer 5L,1,9,9,0
+PRD-15,Ceiling Fan Inverter,1,0,0,0
