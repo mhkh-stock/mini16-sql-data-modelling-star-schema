@@ -78,7 +78,7 @@ SQLite 3.45.1.
 ## Verification (done before delivery)
 
 - All 10 files execute against `data/demo.db` with no errors;
-  `run_queries.py` re-asserts 68 checks on every run, all passing.
+  `run_queries.py` re-asserts 73 checks on every run, all passing.
 - Reconciliation: gross sales PKR 6,500,000 is agreed by query 01
   (star join), query 02 (drill-down year row), query 04 (rollup
   grand total), query 06 (gross column), query 07 (receipt totals)

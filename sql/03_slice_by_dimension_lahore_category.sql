@@ -8,8 +8,10 @@
 -- store by changing one literal.
 -- Finding: 5 rows, summing to the Gulberg total PKR 1,541,900.
 -- Mobiles dominate (PKR 668,500, 43.36%); Accessories are tiny
--- (PKR 65,400, 4.24%). The category order at Gulberg matches the
--- whole-shop order — the mix is a shop property, not a store quirk.
+-- (PKR 65,400, 4.24%). The category order at Gulberg does NOT match
+-- the whole-shop order: Appliances (PKR 338,000) out-sell Laptops
+-- (PKR 263,000) at Gulberg, the reverse of the whole shop — a slice
+-- can differ from the whole, which is exactly why you slice.
 SELECT h.category,
        COUNT(*) AS lines,
        SUM(f.line_amount) AS revenue_pkr,

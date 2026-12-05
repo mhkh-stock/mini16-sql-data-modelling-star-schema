@@ -1,7 +1,7 @@
 -- 01 — Monthly revenue by store (THE STAR JOIN)
 -- Business question: how much did each store sell each month?
 -- The pattern to learn: the fact table holds only keys and numbers.
--- Every readable label comes from a dimension, so the query is four
+-- Every readable label comes from a dimension, so the query is two
 -- short joins (fact -> dim_date, dim_store) and one GROUP BY. That is
 -- the whole star schema in one query: the fact answers "how much", the
 -- dimensions answer "when" and "where". No dimension is ever joined to

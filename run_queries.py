@@ -9,11 +9,15 @@ Asserts (exit 1 on failure):
   - every query returns >= 1 row
   - Q01: 18 store-month cells, revenue sums to 6,500,000; monthly
     values Jan 868,400 / Feb 419,400 / Mar 1,142,400 / Apr 1,172,600 /
-    May 1,978,800 / Jun 918,400
+    May 1,978,800 / Jun 918,400; F-7 leads every month except April
+    (Gulberg leads April); the query text has exactly 2 JOINs
   - Q02: 9 rows; year 6,500,000 = Q1 2,430,200 + Q2 4,069,800;
     months sum to quarters
   - Q03: 5 rows, Gulberg slice sums to 1,541,900; Mobiles top 668,500
-    (43.36%); shares sum to 100.00
+    (43.36%); shares sum to 100.00; Gulberg category order
+    (Mobiles, Appliances, Laptops, Audio, Accessories) does NOT
+    match the whole-shop order — Appliances beats Laptops at
+    Gulberg, reverse of the shop
   - Q04: 24 rows; grand total 6,500,000; store subtotals and category
     subtotals each sum to the grand total; cells sum to it too
   - Q05: SCD2 v1 6 lines / PKR 312,000, v2 10 lines / PKR 582,000;
@@ -30,17 +34,22 @@ Asserts (exit 1 on failure):
     Laiba Tariq never bought
   - reconciliation: Q01 = Q02 year = Q04 grand = Q06 gross = fact
     direct sum = 6,500,000; Q06 net = 6,440,000
+  - .gitignore ignores *.db (no ! exception); a floor check locks
+    the suite size so checks can never silently go missing
 """
 import csv
+import re
 import sqlite3
 import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 fails = []
+checks_run = [0]
 
 
 def check(name, cond, detail=""):
+    checks_run[0] += 1
     print(f"{'PASS' if cond else 'FAIL'}: {name} {detail}")
     if not cond:
         fails.append(name)
@@ -64,6 +73,11 @@ def main():
         "dim_date": 181, "dim_customer": 30, "dim_product": 15,
         "dim_product_history": 16, "dim_store": 3, "fact_sales": 120,
         "fact_returns": 8, "stg_sales_raw": 6}, str(counts))
+
+    gi = (BASE / ".gitignore").read_text().splitlines()
+    check(".gitignore ignores *.db (no ! exception)",
+          "*.db" in [ln.strip() for ln in gi]
+          and not any(ln.strip().startswith("!") for ln in gi), str(gi))
 
     results = {}
     for path in sorted((BASE / "sql").glob("*.sql")):
@@ -104,6 +118,20 @@ def main():
           store_tot == {"Noor Electronics — F-7": 3_384_600,
                         "Noor Electronics — Gulberg": 1_541_900,
                         "Noor Electronics — Saddar": 1_573_500}, str(store_tot))
+    leaders = {}
+    for r in q01:
+        if r[0] not in leaders or r[3] > leaders[r[0]][1]:
+            leaders[r[0]] = (r[1], r[3])
+    check("Q01 F-7 leads every month except April (Gulberg leads April)",
+          all(leaders[m][0] == "Noor Electronics — F-7"
+              for m in leaders if m != "202604")
+          and leaders["202604"][0] == "Noor Electronics — Gulberg",
+          str(leaders))
+    check("Q01 query text has exactly 2 JOINs (not four)",
+          len(re.findall(r"(?im)^\s*JOIN\s",
+                         (BASE / "sql"
+                          / "01_star_join_monthly_revenue_by_store.sql")
+                         .read_text())) == 2)
 
     # Q02 — drill-down year -> quarter -> month
     q02 = results["02"][1]
@@ -131,9 +159,20 @@ def main():
     check("Q03 shares sum to 100.00",
           round(sum(r[3] for r in q03), 2) == 100.0,
           f"({round(sum(r[3] for r in q03), 2)})")
-    check("Q03 category order matches whole-shop order",
+    check("Q03 Gulberg category order: Mobiles, Appliances, Laptops, Audio, Accessories",
           [r[0] for r in q03]
           == ["Mobiles", "Appliances", "Laptops", "Audio", "Accessories"])
+    whole_shop_cat = {r[1]: r[2] for r in results["04"][1]
+                      if r[3] == "category total"}
+    gul = {r[0]: r[2] for r in q03}
+    check("Q03 Gulberg order differs from whole-shop order: Appliances "
+          "PKR 338000 beats Laptops PKR 263000 at Gulberg, reverse of "
+          "the whole shop (Laptops 2096000 > Appliances 1374000)",
+          gul["Appliances"] > gul["Laptops"]
+          and whole_shop_cat["Laptops"] > whole_shop_cat["Appliances"]
+          and [c for c, _ in sorted(whole_shop_cat.items(),
+                                    key=lambda kv: -kv[1])]
+          == ["Mobiles", "Laptops", "Appliances", "Audio", "Accessories"])
 
     # Q04 — rollup (GROUPING SETS equivalent via UNION ALL)
     q04 = results["04"][1]
@@ -287,6 +326,9 @@ def main():
               "SELECT h.category, SUM(f.line_amount) FROM fact_sales f "
               "JOIN dim_product_history h ON h.product_key = f.product_key "
               "GROUP BY h.category").fetchall()))
+    check("suite: at least 72 checks ran",
+          checks_run[0] >= 72,
+          f"({checks_run[0] + 1} checks incl. this one)")
 
     write_summary(results)
     con.close()
@@ -316,8 +358,9 @@ def write_summary(results):
         "02": "Drill-down reconciles: year PKR 6,500,000 = Q1 "
               "PKR 2,430,200 + Q2 PKR 4,069,800; Q2 is 67% bigger than Q1",
         "03": "Slice (Gulberg store): Mobiles PKR 668,500 (43.36%) lead; "
-              "Accessories trail at PKR 65,400 (4.24%); the mix matches "
-              "the whole shop",
+              "Accessories trail at PKR 65,400 (4.24%); the order does NOT "
+              "match the whole shop — Appliances (PKR 338,000) out-sell "
+              "Laptops (PKR 263,000) at Gulberg, the reverse of the shop",
         "04": "Rollup (GROUPING SETS shape, built with UNION ALL): 15 "
               "cells + 3 store totals + 5 category totals + grand total "
               "PKR 6,500,000 — every subtotal reconciles",

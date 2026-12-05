@@ -6,7 +6,7 @@ SAMPLE / DEMO data only. Noor Electronics (same shop family as Mini #12 / Mini #
 |---|---|---|---|
 | 01 | Monthly revenue by store (the star join) | 18 | Star join: 18 store-months reconcile to PKR 6,500,000; May is the biggest month (PKR 1,978,800), February the smallest (PKR 419,400); F-7 Islamabad leads every month except April |
 | 02 | Drill down: year -> quarter -> month | 9 | Drill-down reconciles: year PKR 6,500,000 = Q1 PKR 2,430,200 + Q2 PKR 4,069,800; Q2 is 67% bigger than Q1 |
-| 03 | Slice: one store, revenue by category | 5 | Slice (Gulberg store): Mobiles PKR 668,500 (43.36%) lead; Accessories trail at PKR 65,400 (4.24%); the mix matches the whole shop |
+| 03 | Slice: one store, revenue by category | 5 | Slice (Gulberg store): Mobiles PKR 668,500 (43.36%) lead; Accessories trail at PKR 65,400 (4.24%); the order does NOT match the whole shop — Appliances (PKR 338,000) out-sell Laptops (PKR 263,000) at Gulberg, the reverse of the shop |
 | 04 | Rollup: store x category with subtotals and grand total | 24 | Rollup (GROUPING SETS shape, built with UNION ALL): 15 cells + 3 store totals + 5 category totals + grand total PKR 6,500,000 — every subtotal reconciles |
 | 05 | SCD Type 2 as-of price (Infinix price change) | 3 | SCD2 as-of: Infinix earned PKR 312,000 at 52,000 (6 lines) and PKR 582,000 at 48,500 (10 lines); pricing every line at the current price understates it by PKR 21,000 |
 | 06 | Gross vs returns vs net by product (conformed dimensions) | 15 | Conformed dimensions: gross PKR 6,500,000, returns PKR 60,000, net PKR 6,440,000; Earbuds return rate is 66.67% (PKR 30,000 of PKR 45,000 came back); Smart TV is the top net earner (PKR 1,176,000) |

@@ -43,7 +43,7 @@ Rules the schema enforces:
   dates-as-text on the fact — `date_key` (YYYYMMDD) is the only date
   the fact knows.
 - Dimensions never join to each other. Every query joins dimensions
-  to the fact (the star shape). That is what makes query 01 four
+  to the fact (the star shape). That is what makes query 01 two
   short joins instead of a tangle.
 - Dimensions define the universe: the two customers who never bought
   and the one product that never sold exist only in the dimensions,
