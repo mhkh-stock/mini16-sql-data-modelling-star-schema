@@ -326,6 +326,9 @@ def main():
               "SELECT h.category, SUM(f.line_amount) FROM fact_sales f "
               "JOIN dim_product_history h ON h.product_key = f.product_key "
               "GROUP BY h.category").fetchall()))
+    _gi = (BASE / ".gitignore").read_text()
+    check("repo hygiene: .gitignore covers db + bytecode + venvs",
+          all(x in _gi for x in ("*.db", "__pycache__/", "*.pyc", ".venv/")))
     check("suite: at least 72 checks ran",
           checks_run[0] >= 72,
           f"({checks_run[0] + 1} checks incl. this one)")
