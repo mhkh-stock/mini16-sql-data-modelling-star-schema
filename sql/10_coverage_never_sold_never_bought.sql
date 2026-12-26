@@ -17,7 +17,8 @@ SELECT 'never sold product' AS kind,
 FROM dim_product AS p
 LEFT JOIN dim_product_history AS h ON h.product_code = p.product_code
 LEFT JOIN fact_sales AS f ON f.product_key = h.product_key
-WHERE f.sale_key IS NULL
+GROUP BY p.product_code, p.name, p.current_price
+HAVING COUNT(f.sale_key) = 0
 UNION ALL
 SELECT 'never bought customer',
        c.name,

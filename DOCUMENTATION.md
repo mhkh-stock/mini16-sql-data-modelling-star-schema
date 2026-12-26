@@ -730,6 +730,7 @@ mention them. The dimensions keep them in view.
 - The checks assert expected values for this seed. They are regression checks. If the seed changes on purpose, the
   expected values must change with it, in the open.
 
+- Fixed 2026-12-26 (testing cycle): query 10 groups by product, so a never-sold product with two price versions appears once. 74 checks pass.
 ## 13. File structure
 
 ```text
